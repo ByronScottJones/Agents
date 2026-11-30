@@ -296,6 +296,7 @@ the skill provides the execution workflow.
 | `execute-database-migration` | Plan, test, and execute schema migrations. |
 | `install-dev-tools` | Audit and install the coding tools the guidance requires (macOS, Windows, Ubuntu). |
 | `get-pr-comments` | Retrieve pull request review feedback. |
+| `list-claude-sessions` | List Claude Code CLI sessions across projects with summaries. |
 | `remediate-dependency-vulnerabilities` | Scan and remediate vulnerable dependencies. |
 | `validate-and-deploy-iac` | Validate, plan, and safely apply infrastructure as code. |
 | `validate-and-deploy-kubernetes` | Validate and safely deploy Kubernetes manifests. |
