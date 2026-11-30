@@ -40,6 +40,25 @@ apply its standard arguments, help, manpage, and HTML help requirements.
 - Pressing a commandkey should cause the displayed command option to flash on screen before proceeding.
 - If displaying entry fields, the cursor should start focused in the first entry field.
 
+## Drawing Characters
+
+- Draw borders, panels, dividers, progress bars, and shapes with Unicode
+  characters. Look up code points rather than guessing them, and load only the
+  file you need:
+  - [`box-drawing-characters.md`](box-drawing-characters.md): the compact
+    reference for the Box Drawing block only. Load it first for borders,
+    boxes, and tables. It covers Unicode characters, not ASCII.
+  - [`unicode-drawing-symbols-reference.md`](unicode-drawing-symbols-reference.md):
+    the full, much larger reference. Load it only when you need Block
+    Elements, Geometric Shapes, or Symbols for Legacy Computing. It repeats the
+    Box Drawing content.
+- Prefer the Box Drawing and Block Elements blocks. They are widely supported
+  by terminal fonts. Symbols for Legacy Computing (`U+1FB00` and above) needs a
+  supporting font, so do not depend on it for essential information.
+- Use one line style (single, double, or rounded) consistently within a view.
+- Fall back to ASCII (`+`, `-`, `|`, `#`) when Unicode is unavailable, per the
+  Keyboard section.
+
 ## Theme
 
 - Color should be used to convey special meaning
