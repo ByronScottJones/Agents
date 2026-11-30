@@ -42,12 +42,16 @@ apply its standard arguments, help, manpage, and HTML help requirements.
 
 ## Drawing Characters
 
-- Draw borders, panels, dividers, progress bars, and shapes with the Unicode
-  characters in [`box-drawing-characters.md`](box-drawing-characters.md) (Box
-  Drawing block) and
-  [`unicode-drawing-symbols-reference.md`](unicode-drawing-symbols-reference.md)
-  (Box Drawing, Block Elements, Geometric Shapes, and Symbols for Legacy
-  Computing). Look up code points there rather than guessing them.
+- Draw borders, panels, dividers, progress bars, and shapes with Unicode
+  characters. Look up code points rather than guessing them, and load only the
+  file you need:
+  - [`box-drawing-characters.md`](box-drawing-characters.md): the compact
+    reference for the Box Drawing block only. Load it first for borders,
+    boxes, and tables. It covers Unicode characters, not ASCII.
+  - [`unicode-drawing-symbols-reference.md`](unicode-drawing-symbols-reference.md):
+    the full, much larger reference. Load it only when you need Block
+    Elements, Geometric Shapes, or Symbols for Legacy Computing. It repeats the
+    Box Drawing content.
 - Prefer the Box Drawing and Block Elements blocks. They are widely supported
   by terminal fonts. Symbols for Legacy Computing (`U+1FB00` and above) needs a
   supporting font, so do not depend on it for essential information.

@@ -226,11 +226,12 @@ without a library:
 - Disable color and cursor control automatically when output is not a
   terminal, when `NO_COLOR` is set, or when `--no-color` is given.
 - When `text` output draws tables, boxes, or bars, use the characters in
-  [`box-drawing-characters.md`](box-drawing-characters.md) and
-  [`unicode-drawing-symbols-reference.md`](unicode-drawing-symbols-reference.md)
-  only when standard output is a terminal that supports Unicode. Otherwise
-  fall back to plain ASCII, and never emit drawing characters in `yaml` or
-  `json` output.
+  [`box-drawing-characters.md`](box-drawing-characters.md) (compact, Unicode
+  Box Drawing only; load it first) or, when you need blocks, shapes, or legacy
+  graphics, [`unicode-drawing-symbols-reference.md`](unicode-drawing-symbols-reference.md)
+  (full and larger). Use them only when standard output is a terminal that
+  supports Unicode. Otherwise fall back to plain ASCII (`+`, `-`, `|`), and
+  never emit drawing characters in `yaml` or `json` output.
 - Exit `0` on success, `1` on general failure, and `2` on invalid arguments
   or usage. Document any additional codes in the help and manpage.
 - `--format=<type>` takes one of `text`, `yaml`, or `json`, with `text` and
