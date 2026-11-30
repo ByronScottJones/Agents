@@ -1,3 +1,8 @@
+---
+title: "Unicode Box Drawing Characters Reference"
+description: "Load this file when drawing borders, boxes, or tables with Unicode Box Drawing characters (U+2500-U+257F)."
+---
+
 # Unicode Box Drawing Characters Reference
 
 Block: **Box Drawing**, range `U+2500`–`U+257F` (128 code points). Source: [Wikipedia — Box Drawing](https://en.wikipedia.org/wiki/Box_Drawing).

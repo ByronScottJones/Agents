@@ -1,3 +1,8 @@
+---
+title: "Unicode Line-Drawing & Legacy Graphics Reference"
+description: "Load this file when drawing with Unicode Box Drawing, Block Elements, Geometric Shapes, or Symbols for Legacy Computing characters."
+---
+
 # Unicode Line-Drawing & Legacy Graphics Reference
 
 A single reference covering four related Unicode blocks used for drawing boxes, bars, shapes, and terminal/retro-computer graphics. Sources: [Box Drawing](https://en.wikipedia.org/wiki/Box_Drawing), [Block Elements](https://en.wikipedia.org/wiki/Block_Elements), [Geometric Shapes](https://en.wikipedia.org/wiki/Geometric_Shapes_(Unicode_block)), [Symbols for Legacy Computing](https://en.wikipedia.org/wiki/Symbols_for_Legacy_Computing) (cross-checked against the official Unicode Consortium code charts).
