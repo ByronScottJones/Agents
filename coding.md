@@ -162,7 +162,23 @@ owner of every item.
 - Pre-PR check: before opening a PR, re-read HANDOFF and ask whether every line is
   still true the moment the PR merges.
 
-Required sections:
+Start the file, directly under its title, with a `Summary` section for the
+owner to skim. It is four lines, rewritten (not appended to) at each update, in
+plain words, with no item IDs, test counts, or branch or commit references:
+
+```markdown
+## Summary
+
+- **What:** what this project is, in one sentence.
+- **Now:** where it stands.
+- **Next:** the one next action.
+- **Needs me:** a decision, hardware, or account only the owner can supply, or "nothing".
+```
+
+Keep all four labels as written; tools read them. The rules above about writing
+for the merged state apply to these lines too.
+
+Required sections, after the summary:
 
 1. Status: the date it was last updated, what work is in flight (by branch
    name), and the build, test, and CI results as of the date they were last
