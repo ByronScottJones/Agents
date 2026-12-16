@@ -112,9 +112,16 @@ environment.
   | GitHub Copilot | `Developed with the assistance of [GitHub Copilot](https://github.com/features/copilot) ![GitHub Copilot](https://github.com/favicon.ico)` |
   | Cursor | `Developed with the assistance of [Cursor](https://cursor.com) ![Cursor](https://cursor.com/favicon.ico)` |
 
-- Open one pull request per major feature, such as a milestone in the Plan, when
-  that feature is complete. Small fixes and documentation updates are commits
-  grouped under the larger pull request.
+- Open one pull request per feature, such as a milestone in the Plan, when that
+  feature is complete. Small fixes and documentation updates do not get their
+  own pull request; group them as commits under a feature's pull request.
+- Right after opening a pull request on GitHub, request a Copilot review with
+  `ghx pr edit <number> --add-reviewer "@copilot"` (`gh` where `ghx` is not
+  installed). Confirm with `ghx pr view <number>`; Copilot does not appear in
+  `--json reviewRequests`. If no Copilot reviewer is listed, tell the user
+  rather than reporting the review as requested.
+- Then wait for the user to review the pull request. Once it is merged, switch
+  to `main`, pull, and only then start the next feature.
 - When working on projects where there will be multiple pull requests, and those
   pull requests could cause merge conflicts, pause and allow the user to review,
   approve, and merge those pull requests before proceeding.

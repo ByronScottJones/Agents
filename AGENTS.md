@@ -113,6 +113,10 @@ guidance.
 - Never generate placeholder logic (e.g., `// implement later`) — implement it or say you can't.
 - Prefer editing existing code over rewriting files wholesale.
 - When unsure about intent, ask one targeted question rather than guessing.
+- When tracking project tasks, start each task description with its status:
+  - ☐ (U+2610) planned but not worked on
+  - ☑ (U+2611) completed
+  - ☒ (U+2612) failed or rejected
 
 ---
 
