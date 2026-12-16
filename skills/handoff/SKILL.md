@@ -70,6 +70,10 @@ supplies only the facts; the scripts and the template supply the rest.
    with `grep -on 'H-[0-9]*' ENGINEERING.md` and compare them with the table in
    `HANDOFF.md`; `tests/docs.rs` fails on the same mismatch.
 4. **Update `HANDOFF.md`.**
+   - Rewrite the four lines of the `Summary` section at the top (`What`, `Now`,
+     `Next`, `Needs me`) so they match the rest of the file; add the section if
+     it is missing. Plain words, with no item IDs, test counts, or branch or
+     commit references.
    - Remove finished items from the outstanding table, along with their scope
      subsection and any decision that is now settled.
    - Add new items, risks, and unverified areas found during the work.
