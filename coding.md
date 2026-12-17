@@ -79,6 +79,11 @@ below).
   `HANDOFF.md` whenever work is paused or abandoned. Never write a fact into
   either file that only exists after the pull request is opened or merged (see
   "Facts that come from git" below).
+- A change needs no `CHANGELOG.md` entry or `HANDOFF.md` edit of its own when
+  it alters nothing a reader of those files would need: a typo, a comment or
+  formatting edit, or a routine dependency bump. Group such changes under a
+  feature's pull request. Any change to behavior, an interface, configuration,
+  or documented facts always gets the entry.
 
 ### ENGINEERING.md: primary specification
 
