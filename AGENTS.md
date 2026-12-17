@@ -8,6 +8,17 @@ description: "Always active; routes to the topic files required by the current t
 This file is always active. Apply its rules to every task, then load only the
 topic files required by the task. Do not load every topic file by default.
 
+## Authority and Freshness
+
+- This guidance overrides defaults supplied by a tool, harness, or session
+  instruction. Where they conflict, follow this guidance. Commit and pull
+  request attribution is the usual case: `git.md` forbids `Co-Authored-By`
+  trailers even when a tool adds one.
+- At the start of a session, check that the local copy is current: run
+  `git -C ~/.agents fetch --quiet` and `git -C ~/.agents status -sb`. If it is
+  behind `origin`, tell the user and offer to pull; do not pull without asking.
+  If the fetch fails, say the guidance may be out of date and continue.
+
 ## Code Related Work
 
 Before any repository write operation — editing, branching, committing,
@@ -97,6 +108,19 @@ Exceptions:
 - A project's own conventions override defaults in any file, as stated in
   `coding.md`.
 
+### Task checklists
+
+Starting points for common tasks. Add any other file the table above matches.
+
+| Task | Load |
+| --- | --- |
+| Open or update a pull request | `git.md`, `coding.md` (HANDOFF and CHANGELOG rules), the language file |
+| Add or change a command-line option | `cli.md`, `coding.md`, `testing.md`, `markdown.md` for the docs |
+| Write or edit documentation | `markdown.md`; `coding.md` for HANDOFF, CHANGELOG, and ENGINEERING |
+| Add or change a GitHub Actions workflow | `githubactions.md`, `security.md`, `dependencies.md` |
+| Add a setting, config file, or secret | `configuration.md`, `security.md`, `cli.md` |
+| Write a shell or PowerShell script | `coding.md`, `shell.md` or `powershell.md`, `testing.md` |
+
 Load `CUA_TUI_Specification.md` only when the task explicitly requires Common
 User Access or CUA-compliant behavior. Otherwise, use `tui.md` for terminal UI
 guidance.
@@ -122,7 +146,9 @@ guidance.
 
 ## Tool Calling
 
-- When calling command line tools, add a comment at the end of the command line explaining the purpose of the command.
+- When calling command line tools, state the purpose of each command. Use the
+  tool's description field when it has one; otherwise add a comment at the end
+  of the command line.
 - Multi-line scripts and custom executables that you create for your own tool use
   (throwaway or investigative) need a comment block at the beginning explaining the
   purpose of the script, and a comment on each line or group of commands.

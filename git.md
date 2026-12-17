@@ -115,11 +115,14 @@ environment.
 - Open one pull request per feature, such as a milestone in the Plan, when that
   feature is complete. Small fixes and documentation updates do not get their
   own pull request; group them as commits under a feature's pull request.
-- Right after opening a pull request on GitHub, request a Copilot review with
-  `ghx pr edit <number> --add-reviewer "@copilot"` (`gh` where `ghx` is not
-  installed). Confirm with `ghx pr view <number>`; Copilot does not appear in
-  `--json reviewRequests`. If no Copilot reviewer is listed, tell the user
-  rather than reporting the review as requested.
+- Right after opening a pull request on GitHub, request a Copilot review once
+  with `ghx pr edit <number> --add-reviewer "@copilot"` (`gh` where `ghx` is
+  not installed). The command can report success without requesting anything,
+  and Copilot does not appear in `--json reviewRequests`, so confirm in the
+  timeline: `ghx api repos/<owner>/<repo>/issues/<number>/timeline` must hold a
+  `review_requested` event naming Copilot. If it does not, tell the user the
+  review was not requested (Copilot code review may not be enabled for that
+  account or repository) and do not retry or report it as requested.
 - Then wait for the user to review the pull request. Once it is merged, switch
   to `main`, pull, and only then start the next feature.
 - When working on projects where there will be multiple pull requests, and those
