@@ -130,6 +130,9 @@ guard/tool-%:
 
 guard/env-%:
 	@test -n "$($*)" || { echo "ERROR: variable '$*' must be set (make <target> $*=...)."; exit 1; }
+
+guard/confirm:
+	@test "$(CONFIRM)" = "yes" || { echo "ERROR: this is destructive. Run: make purge CONFIRM=yes"; exit 1; }
 ```
 
 <!-- markdownlint-enable MD010 -->
@@ -419,6 +422,11 @@ before it.
   directory (except a named, project-created global cache in `purge`).
 * Print what was removed. Cleaning twice MUST succeed (use `rm -rf`).
 * `purge` MUST print what it will remove and require `CONFIRM=yes`.
+* `purge` MUST NOT list `distclean` as a prerequisite. Prerequisites can run
+  concurrently under `-j` and continue after a failure under `-k`; repeat the
+  removals in the recipe or put them in a shared script instead.
+* Any destructive target that needs confirmation MUST use a guard prerequisite
+  that fails before its recipe starts, never a test line inside the recipe.
 
 <!-- markdownlint-disable MD010 -->
 
@@ -432,8 +440,8 @@ distclean: clean
 	rm -rf -- node_modules .cache
 
 ## Remove everything the project created, including containers (CONFIRM=yes)
-purge: distclean guard/env-CONFIRM
-	@test "$(CONFIRM)" = "yes" || { echo "ERROR: set CONFIRM=yes to purge."; exit 1; }
+purge: guard/confirm guard/env-BUILD_DIR guard/env-ARTIFACT_DIR
+	rm -rf -- "$(BUILD_DIR)" "$(ARTIFACT_DIR)" node_modules .cache
 	docker compose down --volumes --rmi local
 ```
 
@@ -459,6 +467,7 @@ from running.
 
 ```makefile
 # 12. Phony Declarations
+.PHONY: guard/confirm
 .PHONY: help
 .PHONY: deps build build/debug build/release install all
 .PHONY: run run/debug run/release
